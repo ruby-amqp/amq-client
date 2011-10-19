@@ -62,6 +62,11 @@ gem "amq-client", :git => "https://github.com/ruby-amqp/amq-client.git"
 </pre>
 
 
+## Maintainer Information
+
+amq-client is maintained by [Michael Klishin](https://github.com/michaelklishin).
+
+
 h2. Pre-prelease versions
 
 Pre-release versions are available from rubygems.org:
