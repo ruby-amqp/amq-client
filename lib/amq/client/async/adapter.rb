@@ -555,12 +555,16 @@ module AMQ
         # Sends a heartbeat frame if connection is open.
         # @api plugin
         def send_heartbeat
-          if tcp_connection_established? && !@handling_skipped_hearbeats
-            if @last_server_heartbeat < (Time.now - (self.heartbeat_interval * 2)) && !reconnecting?
-              logger.error "[amqp] Detected missing server heartbeats"
-              self.handle_skipped_hearbeats
+          begin
+            if tcp_connection_established? && !@handling_skipped_hearbeats
+              if @last_server_heartbeat < (Time.now - (self.heartbeat_interval * 2)) && !reconnecting?
+                logger.error "[amqp] Detected missing server heartbeats"
+                self.handle_skipped_hearbeats
+              end
+              send_frame(Protocol::HeartbeatFrame)
             end
-            send_frame(Protocol::HeartbeatFrame)
+          rescue ConnectionClosedError => error
+            retry
           end
         end # send_heartbeat
 
